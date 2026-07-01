@@ -14,7 +14,7 @@
 <header class="site-header on-dark">
   <div class="wrap nav">
     <a class="brand" href="index.html" aria-label="PlasmaDtect home">
-      <img src="assets/img/logo.svg" alt="" width="42" height="42" />
+      <img src="assets/img/logo.png" alt="" width="120" height="180" />
       <span class="brand-name">Plasma<span class="d">Dtect</span></span>
     </a>
     <nav class="nav-links" aria-label="Primary">
@@ -41,7 +41,7 @@
     <div class="hero-grid">
       <div class="hero-copy">
         <span class="eyebrow eyebrow--light reveal"><span class="dot"></span> Liquid Biopsy · Multi-Omic Diagnostics</span>
-        <h1 class="reveal d1">Detecting cancer<br /><span class="text-grad">from a single drop</span> of blood.</h1>
+        <h1 class="reveal d1">Detecting cancer<br /><span class="text-grad">from a single draw</span> of blood</h1>
         <p class="hero-sub reveal d2">PlasmaDtect is a biotechnology company pioneering ultra-sensitive, blood-based diagnostics — closing the clinical blindspot in early detection and Minimal Residual Disease surveillance.</p>
         <div class="hero-cta reveal d3">
           <a href="technology.html" class="btn btn-primary">Explore the technology
@@ -52,7 +52,7 @@
         <div class="hero-stats reveal d4">
           <div class="hero-stat"><div class="num"><span data-count="90" data-suffix="%+">0</span></div><div class="lbl">Diagnostic sensitivity</div></div>
           <div class="hero-stat"><div class="num"><span data-count="4" data-suffix="-day">0</span></div><div class="lbl">Clinical turnaround</div></div>
-          <div class="hero-stat"><div class="num"><span data-count="10" data-suffix="ml">0</span></div><div class="lbl">Single blood draw</div></div>
+          <div class="hero-stat"><div class="num"><span data-count="10" data-suffix="ml">0</span></div><div class="lbl">Single draw of blood</div></div>
           <div class="hero-stat"><div class="num"><span data-count="4" data-suffix="">0</span></div><div class="lbl">Cancers in scope</div></div>
         </div>
       </div>
@@ -148,7 +148,6 @@
 
 <!-- CANCERS -->
 <section class="section band-dark">
-  <div class="mesh" style="width:480px;height:480px;background:radial-gradient(circle,#2DD4BF,transparent 70%);top:-140px;right:-120px;"></div>
   <div class="mesh" style="width:420px;height:420px;background:radial-gradient(circle,#6366F1,transparent 70%);bottom:-160px;left:-140px;"></div>
   <div class="wrap">
     <div class="sec-head reveal">
@@ -182,18 +181,163 @@
   <div class="wrap">
     <div class="split">
       <div class="split-media reveal">
-        <svg viewBox="0 0 420 380" class="media-illu" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="mg1" x1="0" y1="0" x2="420" y2="380" gradientUnits="userSpaceOnUse"><stop stop-color="#2DD4BF"/><stop offset="1" stop-color="#6366F1"/></linearGradient>
-          </defs>
-          <circle cx="210" cy="190" r="130" stroke="url(#mg1)" stroke-width="2" opacity=".4"/>
-          <circle cx="210" cy="190" r="92" stroke="url(#mg1)" stroke-width="2" opacity=".55"/>
-          <circle cx="210" cy="190" r="54" stroke="url(#mg1)" stroke-width="2" opacity=".7"/>
-          <path d="M210 70 C 290 130, 130 250, 210 310" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round" fill="none"/>
-          <path d="M210 70 C 130 130, 290 250, 210 310" stroke="#FF4D7D" stroke-width="4" stroke-linecap="round" fill="none" opacity=".85"/>
-          <g fill="#fff"><circle cx="210" cy="70" r="6"/><circle cx="210" cy="310" r="6"/><circle cx="338" cy="190" r="5" opacity=".8"/><circle cx="82" cy="190" r="5" opacity=".8"/></g>
-          <g fill="#2DD4BF" opacity=".9"><circle cx="150" cy="120" r="4"/><circle cx="280" cy="150" r="4"/><circle cx="160" cy="270" r="4"/><circle cx="290" cy="250" r="4"/></g>
-        </svg>
+      <div class="mesh" style="width:480px;height:480px;background:radial-gradient(circle,#2DD4BF,transparent 70%);top:-140px;right:-120px;">
+  <svg width="480" height="480" viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <style>
+        .label {
+          font-family: Inter, Arial, sans-serif;
+          font-size: 17px;
+          font-weight: 750;
+          fill: #0B1B2B;
+        }
+
+        .small {
+          font-family: Inter, Arial, sans-serif;
+          font-size: 12px;
+          fill: #566579;
+        }
+
+        .tiny {
+          font-family: Inter, Arial, sans-serif;
+          font-size: 10.5px;
+          fill: #566579;
+        }
+
+        .card {
+          fill: #FFFFFF;
+          stroke: #DCE7EA;
+          stroke-width: 1.4;
+        }
+
+        .softTeal {
+          fill: #E8F8F6;
+        }
+
+        .tealStroke {
+          stroke: #20B8A8;
+        }
+
+        .tealFill {
+          fill: #20B8A8;
+        }
+
+        .blueStroke {
+          stroke: #287FA6;
+        }
+      </style>
+
+      <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0B1B2B" flood-opacity="0.10"/>
+      </filter>
+
+      <marker id="arrowDown" markerWidth="10" markerHeight="10" refX="5" refY="8" orient="auto">
+        <path d="M0 0L5 10L10 0" fill="#20B8A8"/>
+      </marker>
+    </defs>
+
+    <!-- Outer background -->
+    <rect x="8" y="8" width="464" height="464" rx="36" fill="#0B2A44"/>
+
+    <!-- Inner panel -->
+    <rect x="42" y="34" width="396" height="412" rx="34" fill="#EEF6F5" stroke="rgba(255,255,255,0.55)" stroke-width="1.4"/>
+
+    <!-- Header badges -->
+    <g>
+      <rect x="72" y="58" width="146" height="32" rx="16" fill="#FFFFFF"/>
+      <path d="M91 68C98 61 108 68 105 77C103 86 93 88 87 80C84 76 86 71 91 68Z" fill="none" stroke="#20B8A8" stroke-width="1.6"/>
+      <circle cx="96" cy="76" r="3.6" fill="#287FA6"/>
+      <text x="120" y="80" class="small">India-optimized</text>
+
+      <rect x="274" y="58" width="134" height="32" rx="16" fill="#FFFFFF"/>
+      <rect x="292" y="67" width="20" height="16" rx="4" fill="none" stroke="#20B8A8" stroke-width="1.6"/>
+      <line x1="292" y1="73" x2="312" y2="73" stroke="#20B8A8" stroke-width="1.2"/>
+      <text x="322" y="80" class="small">4-day result</text>
+    </g>
+
+    <!-- Vertical connector -->
+    <line x1="240" y1="124" x2="240" y2="352" stroke="#20B8A8" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 13"/>
+
+    <!-- Step 1 -->
+    <g filter="url(#shadow)">
+      <rect x="82" y="108" width="316" height="62" rx="24" class="card"/>
+    </g>
+
+    <circle cx="116" cy="139" r="18" class="softTeal"/>
+    <text x="111" y="145" class="label">1</text>
+
+    <rect x="158" y="123" width="17" height="34" rx="7" fill="#D9F3F0" stroke="#20B8A8" stroke-width="1.5"/>
+    <rect x="162" y="139" width="9" height="13" rx="4" fill="#D85A5A"/>
+
+    <circle cx="196" cy="140" r="18" fill="#F8FFFF" stroke="#A7DCD6" stroke-width="1.2"/>
+    <path d="M187 140C193 130 200 150 207 140" stroke="#287FA6" stroke-width="1.5" fill="none"/>
+
+    <text x="232" y="134" class="label">Sample input</text>
+    <text x="232" y="153" class="small">cfDNA / blood</text>
+
+    <!-- Step 2 -->
+    <g filter="url(#shadow)">
+      <rect x="82" y="188" width="316" height="62" rx="24" class="card"/>
+    </g>
+
+    <circle cx="116" cy="219" r="18" class="softTeal"/>
+    <text x="111" y="225" class="label">2</text>
+
+    <path d="M158 219C166 207 176 231 184 219" stroke="#287FA6" stroke-width="1.6" fill="none"/>
+    <circle cx="202" cy="219" r="18" fill="#DFF7F4"/>
+    <path d="M220 219C228 207 238 231 246 219" stroke="#287FA6" stroke-width="1.6" fill="none"/>
+
+    <text x="270" y="214" class="label">Conversion</text>
+    <text x="270" y="233" class="small">Preserves cfDNA</text>
+
+    <!-- Step 3 -->
+    <g filter="url(#shadow)">
+      <rect x="82" y="268" width="316" height="62" rx="24" class="card"/>
+    </g>
+
+    <circle cx="116" cy="299" r="18" class="softTeal"/>
+    <text x="111" y="305" class="label">3</text>
+
+    <path d="M156 298C167 282 181 314 192 298C203 282 217 314 228 298" stroke="#287FA6" stroke-width="2" fill="none"/>
+    <path d="M156 311C167 295 181 327 192 311C203 295 217 327 228 311" stroke="#20B8A8" stroke-width="2" fill="none"/>
+    <circle cx="222" cy="282" r="9" fill="#DFF7F4" stroke="#20B8A8" stroke-width="1.2"/>
+    <text x="217" y="286" class="tiny">Me</text>
+
+    <text x="270" y="294" class="label">Dual profiling</text>
+    <text x="270" y="313" class="small">Epigenetic + protein</text>
+
+    <!-- Step 4 -->
+    <g filter="url(#shadow)">
+      <rect x="82" y="348" width="316" height="62" rx="24" class="card"/>
+    </g>
+
+    <circle cx="116" cy="379" r="18" class="softTeal"/>
+    <text x="111" y="385" class="label">4</text>
+
+    <rect x="164" y="360" width="38" height="38" rx="10" fill="#DFF7F4" stroke="#20B8A8" stroke-width="2"/>
+    <text x="174" y="384" class="label">AI</text>
+    <path d="M164 379H150M202 379H216M183 360V346M183 398V412" stroke="#20B8A8" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="150" cy="379" r="3.8" class="tealFill"/>
+    <circle cx="216" cy="379" r="3.8" class="tealFill"/>
+    <circle cx="183" cy="346" r="3.8" class="tealFill"/>
+    <circle cx="183" cy="412" r="3.8" class="tealFill"/>
+
+    <text x="270" y="374" class="label">AI readout</text>
+    <text x="270" y="393" class="small">High-fidelity MRD class.</text>
+
+    <!-- Final readout badge -->
+    <g filter="url(#shadow)">
+      <rect x="96" y="422" width="288" height="40" rx="20" fill="#FFFFFF" stroke="#DCE7EA" stroke-width="1.2"/>
+    </g>
+
+    <circle cx="126" cy="442" r="15" fill="#F1FAF9" stroke="#D4ECE8" stroke-width="1.3"/>
+    <circle cx="126" cy="442" r="10" fill="none" stroke="#20B8A8" stroke-width="3.3"/>
+    <path d="M120 441L125 446L133 435" stroke="#20B8A8" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <text x="154" y="439" class="label" style="font-size:15px;">Precise cancer / MRD readout</text>
+    <text x="154" y="455" class="tiny">Specific classification within four days</text>
+  </svg>
+</div>
       </div>
       <div class="reveal d1">
         <span class="eyebrow"><span class="dot"></span> The PlasmaDtect difference</span>
@@ -232,8 +376,8 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="index.html">
-          <img src="assets/img/logo.svg" alt="" width="40" height="40" />
-          <span class="brand-name">Plasma<span style="color:var(--teal-bright)">Dtect</span></span>
+          <img src="assets/img/logo.png" alt="" width="100" height="150" />
+          <span class="brand-name">Plasma<span class="d">Dtect</span></span>
         </a>
         <p>Ultra-sensitive, blood-based liquid biopsy diagnostics for early cancer detection and Minimal Residual Disease surveillance.</p>
       </div>
@@ -254,7 +398,7 @@
       <div class="footer-col">
         <h4>Connect</h4>
         <a href="contact.html">Contact</a>
-        <a href="mailto:founders@plasmadtect.com">founders@plasmadtect.com</a>
+        <a href="mailto:directors@plasmadtect.com">directors@plasmadtect.com</a>
         <a href="contact.html">Request a consult</a>
       </div>
     </div>

@@ -113,8 +113,26 @@ p { color: var(--slate); }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand svg { width: 42px; height: 42px; transition: transform .4s var(--ease); }
 .brand:hover svg { transform: rotate(-8deg) scale(1.06); }
-.brand-name { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; color: var(--ink); }
-.brand-name .d { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.brand-name {
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+
+  background: var(--rose-deep);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #8B0000;
+}
+
+.brand-name .d {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: var(--sky); /* blood red / dark red */
+  color: #ffffff;
+}
 .site-header:not(.scrolled).on-dark .brand-name { color: #fff; }
 
 .nav-links { display: flex; align-items: center; gap: 4px; }
