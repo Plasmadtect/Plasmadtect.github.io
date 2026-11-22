@@ -3,8 +3,8 @@
   'use strict';
 
   // ---- Header scroll state ----
-  const header = document.querySelector('.site-header');
-  const onScroll = () => {
+  var header = document.querySelector('.site-header');
+  var onScroll = function () {
     if (!header) return;
     if (window.scrollY > 24) header.classList.add('scrolled');
     else header.classList.remove('scrolled');
@@ -13,99 +13,74 @@
   onScroll();
 
   // ---- Mobile menu ----
-  const burger = document.querySelector('.burger');
-  const links = document.querySelector('.nav-links');
+  var burger = document.querySelector('.burger');
+  var links = document.querySelector('.nav-links');
   if (burger && links) {
-    burger.addEventListener('click', () => {
+    burger.addEventListener('click', function () {
       burger.classList.toggle('open');
       links.classList.toggle('mobile-open');
     });
-    links.querySelectorAll('a').forEach((a) =>
-      a.addEventListener('click', () => {
+    links.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
         burger.classList.remove('open');
         links.classList.remove('mobile-open');
-      })
-    );
-  }
-
-  // ---- Scroll reveal ----
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in');
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
-    reveals.forEach((r) => io.observe(r));
-  } else {
-    reveals.forEach((r) => r.classList.add('in'));
-  }
-
-  // ---- Animated counters ----
-  const counters = document.querySelectorAll('[data-count]');
-  const animate = (el) => {
-    const target = parseFloat(el.dataset.count);
-    const suffix = el.dataset.suffix || '';
-    const decimals = (el.dataset.count.split('.')[1] || '').length;
-    const dur = 1400;
-    const start = performance.now();
-    const tick = (now) => {
-      const p = Math.min((now - start) / dur, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = (target * eased).toFixed(decimals) + suffix;
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  if ('IntersectionObserver' in window && counters.length) {
-    const cio = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            animate(e.target);
-            cio.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.6 }
-    );
-    counters.forEach((c) => cio.observe(c));
-  }
-
-  // ---- Contact / form fake submit ----
-  document.querySelectorAll('form[data-demo]').forEach((form) => {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const btn = form.querySelector('button[type=submit]');
-      const note = form.querySelector('.form-note');
-      if (btn) {
-        btn.textContent = 'Message sent ✓';
-        btn.disabled = true;
-        btn.style.opacity = '.85';
-      }
-      if (note) {
-        note.textContent =
-          "Thank you — your message has been received. Our team will respond within two business days.";
-        note.style.display = 'block';
-      }
-      form.reset();
-      setTimeout(() => {
-        if (btn) {
-          btn.textContent = 'Send message';
-          btn.disabled = false;
-          btn.style.opacity = '1';
-        }
-      }, 4000);
+      });
     });
-  });
+  }
 
-  // ---- Footer year ----
-  const yr = document.getElementById('year');
-  if (yr) yr.textContent = new Date().getFullYear();
+  // ---- Scroll reveal (content is never left hidden) ----
+  var io = null;
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  }
+  var armReveal = function (root) {
+    root.querySelectorAll('.reveal:not(.in)').forEach(function (r) {
+      if (io) io.observe(r); else r.classList.add('in');
+    });
+  };
+  // safety net: anything still hidden after 1.5 s becomes visible
+  var revealAll = function () { document.querySelectorAll('.reveal').forEach(function (r) { r.classList.add('in'); }); };
+
+  // ---- Hash router: one page per view ----
+  var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+  var names = views.map(function (v) { return v.getAttribute('data-view'); });
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var show = function () {
+    var h = (location.hash || '#home').slice(1);
+    if (names.indexOf(h) === -1) h = h ? 'missing' : 'home';
+    views.forEach(function (v) { v.hidden = v.getAttribute('data-view') !== h; });
+    navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + h); });
+    window.scrollTo(0, 0);
+    var cur = document.querySelector('.view[data-view="' + h + '"]');
+    if (cur) armReveal(cur);
+    setTimeout(revealAll, 1500);
+  };
+  window.addEventListener('hashchange', show);
+  show();
+
+  // ---- Contact form: hands off to the visitor's email app ----
+  var form = document.getElementById('contactForm');
+  var note = document.getElementById('formNote');
+  if (form && note) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ids = ['f-intent', 'f-name', 'f-email', 'f-msg'];
+      var empty = ids.map(function (id) { return document.getElementById(id); }).filter(function (el) { return !el.value.trim(); });
+      note.style.display = 'block';
+      if (empty.length) {
+        note.textContent = 'Please fill in: ' + empty.map(function (el) { return form.querySelector('label[for=' + el.id + ']').textContent; }).join(', ') + '.';
+        empty[0].focus();
+        return;
+      }
+      var v = function (id) { return document.getElementById(id).value.trim(); };
+      var subject = 'PlasmaDtect enquiry: ' + v('f-intent');
+      var body = v('f-msg') + '\n\n' + v('f-name') + '\n' + v('f-email');
+      window.location.href = 'mailto:directors@plasmadtect.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      note.textContent = 'Your email app should open with your message ready to send. If it does not, write to directors@plasmadtect.com.';
+    });
+  }
 })();
