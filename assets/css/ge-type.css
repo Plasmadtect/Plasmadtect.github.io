@@ -411,3 +411,16 @@ html body:not(#ge) .lp-note p { margin: 14px 0 0 !important; font-size: 19px !im
   html body:not(#ge) .lp-two { grid-template-columns: 1fr !important; gap: 18px !important; }
   html body:not(#ge) .lp-note { padding: 20px !important; }
 }
+
+/* ===== Three-card rows (.tl3): equal padding, aligned icon / title / text in every card (Dec 2026) ===== */
+html body:not(#ge) .tl3 { gap: 26px !important; border-top: 0 !important; grid-template-rows: auto auto 1fr; }
+html body:not(#ge) .tl3 > div, html body:not(#ge) .tl3 > div + div { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0;
+  background: #fff !important; border: 1px solid #DCE4E1 !important; border-radius: 10px !important; padding: 30px 30px 32px !important; text-align: left !important; }
+html body:not(#ge) .tl3 .lp-ic { width: 52px !important; height: 52px !important; border-radius: 50% !important; display: grid !important; place-items: center; background: #EEF6F3 !important; color: #0F766E !important; margin: 0 !important; }
+html body:not(#ge) .tl3 .lp-ic svg { width: 26px !important; height: 26px !important; }
+html body:not(#ge) .tl3 b { margin: 20px 0 10px !important; align-self: start; }
+html body:not(#ge) .tl3 p { margin: 0 !important; }
+@media (max-width: 860px) {
+  html body:not(#ge) .tl3 { grid-template-columns: 1fr !important; grid-template-rows: none; gap: 18px !important; }
+  html body:not(#ge) .tl3 > div, html body:not(#ge) .tl3 > div + div { grid-row: auto; grid-template-rows: none; display: block; padding: 24px !important; }
+}
