@@ -424,3 +424,21 @@ html body:not(#ge) .tl3 p { margin: 0 !important; }
   html body:not(#ge) .tl3 { grid-template-columns: 1fr !important; grid-template-rows: none; gap: 18px !important; }
   html body:not(#ge) .tl3 > div, html body:not(#ge) .tl3 > div + div { grid-row: auto; grid-template-rows: none; display: block; padding: 24px !important; }
 }
+
+/* ===== Home hero: same look as the sub-page headings (Dec 2026) ===== */
+html body:not(#ge) .hero.v6 { background: #F6F4EE !important; border-bottom: 1px solid #E1E5E2 !important; }
+html body:not(#ge) .hero.v6 .field { display: none !important; }
+html body:not(#ge) .hero.v6 .v6-title { margin-bottom: 30px !important; }
+html body:not(#ge) .hero.v6 .v6-title .v6-k, html body:not(#ge) .hero.v6 .v6-title .v6-main, html body:not(#ge) .hero.v6 .v6-title .v6-t {
+  display: block !important; font-size: 68px !important; line-height: 78px !important; letter-spacing: -1.4px !important; margin: 0 !important;
+  text-transform: none !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+html body:not(#ge) .hero.v6 .v6-title .v6-k, html body:not(#ge) .hero.v6 .v6-title .v6-t { font-weight: 400 !important; color: #0E2233 !important; }
+html body:not(#ge) .hero.v6 .v6-title .v6-main { font-weight: 500 !important; color: #0F766E !important; }
+html body:not(#ge) .hero.v6 .v6-sub { color: #4A5A68 !important; font-size: 23px !important; line-height: 35px !important; font-weight: 400 !important; }
+@media (max-width: 760px) {
+  html body:not(#ge) .hero.v6 .v6-title .v6-k, html body:not(#ge) .hero.v6 .v6-title .v6-main, html body:not(#ge) .hero.v6 .v6-title .v6-t { font-size: 40px !important; line-height: 48px !important; letter-spacing: -.8px !important; }
+  html body:not(#ge) .hero.v6 .v6-sub { font-size: 20px !important; line-height: 30px !important; }
+}
+html body:not(#ge) .hero.v6 .v6-veil, html body:not(#ge) .hero.v6::before { display: none !important; }
+html body:not(#ge) .hero.v6 .v6-title { margin-bottom: 0 !important; }
+html body:not(#ge) .hero.v6 .v6-grid { margin-top: 24px !important; }
