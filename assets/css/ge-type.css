@@ -1,0 +1,413 @@
+/* =====================================================================
+   GE HealthCare type system, applied to the whole PlasmaDtect site.
+   Font: Source Sans 3 (Google Fonts; the current name of Source Sans Pro, GE HealthCare's font).
+   Sizes, weights, line heights and letter spacing measured from gehealthcare.com (Dec 2026).
+   Loaded last, so it overrides earlier font rules. Remove this file to go back.
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap');
+
+:root {
+  --ge-font: 'Source Sans 3', 'Source Sans Pro', Arial, sans-serif;
+  --serif: var(--ge-font);
+  --sans: var(--ge-font);
+}
+
+/* one family everywhere, including text inside the figures */
+html body:not(#ge), html body:not(#ge) *, svg text, svg tspan { font-family: var(--ge-font) !important; }
+/* GE sets no capitals and no wide tracking on running text or labels */
+html body:not(#ge) * { text-transform: none !important; letter-spacing: normal !important; font-style: normal !important; }
+
+/* ---------- body text: 16 / 24, regular ---------- */
+html body:not(#ge) { font-size: 16px !important; line-height: 24px !important; }
+body:not(#ge) p, body:not(#ge) li, body:not(#ge) td, body:not(#ge) th, body:not(#ge) dd, body:not(#ge) dt, body:not(#ge) label, body:not(#ge) input, body:not(#ge) select, body:not(#ge) textarea, body:not(#ge) a, body:not(#ge) span, body:not(#ge) small {
+  font-weight: inherit;
+}
+body:not(#ge) p, body:not(#ge) li, body:not(#ge) td, body:not(#ge) th, body:not(#ge) label, body:not(#ge) input, body:not(#ge) select, body:not(#ge) textarea { font-size: 16px !important; line-height: 24px !important; }
+
+/* lead paragraphs: 18 / 28 */
+body:not(#ge) .lede, body:not(#ge) .page-hero p, body:not(#ge) .sci-hero p, body:not(#ge) .sec-head p, body:not(#ge) .v6-sub, body:not(#ge) .hero p,
+body:not(#ge) .dd-prose p, body:not(#ge) .iv-head p, body:not(#ge) .mk-main p, body:not(#ge) .fam-big p, body:not(#ge) .iv-note, body:not(#ge) .tl-more {
+  font-size: 18px !important; line-height: 28px !important;
+}
+
+/* small print: 14 / 21 */
+body:not(#ge) small, body:not(#ge) .src, body:not(#ge) figcaption, body:not(#ge) .eng-foot, body:not(#ge) .footer-disclaimer, body:not(#ge) .footer-bottom,
+body:not(#ge) .lp-proof span, body:not(#ge) .iv-leg, body:not(#ge) .iv-leg span, body:not(#ge) .fm-card em, body:not(#ge) .form-note, body:not(#ge) .cr-meta {
+  font-size: 14px !important; line-height: 21px !important;
+}
+
+/* labels (GE: semibold 16 / 24, 0.32 px tracking) */
+body:not(#ge) .eyebrow, body:not(#ge) .v6-eb {
+  font-size: 16px !important; line-height: 24px !important; font-weight: 600 !important; letter-spacing: .32px !important;
+}
+/* small tags and figure labels: same style at 14 px */
+body:not(#ge) .dd-fig-n, body:not(#ge) .gw-k, body:not(#ge) .gw-lab, body:not(#ge) .iv-ms span, body:not(#ge) .iv-exit span, body:not(#ge) .fk-c span, body:not(#ge) .ln-h,
+body:not(#ge) .lb-ch b, body:not(#ge) .iv-cr.h span, body:not(#ge) .tag, body:not(#ge) .pbadge, body:not(#ge) .st, body:not(#ge) .mk-tag span, body:not(#ge) .iv-rp span,
+body:not(#ge) .mm-panel small, body:not(#ge) .footer-col h4, body:not(#ge) .footer-map h4, body:not(#ge) .v6-code {
+  font-size: 14px !important; line-height: 21px !important; font-weight: 600 !important; letter-spacing: .32px !important;
+}
+
+/* navigation and links: 16 / 24 regular; buttons bold */
+body:not(#ge) .site-header a, body:not(#ge) .site-header button, body:not(#ge) nav a, body:not(#ge) .mm > a, body:not(#ge) .mm > button { font-size: 16px !important; line-height: 24px !important; font-weight: 400 !important; }
+body:not(#ge) .btn, body:not(#ge) a.btn, body:not(#ge) button.btn, body:not(#ge) .iv-jump span { font-size: 16px !important; line-height: 24px !important; font-weight: 700 !important; }
+
+/* ---------- headings ---------- */
+/* page titles: 48 / 56, regular, -1.2 px */
+body:not(#ge) h1, body:not(#ge) .page-hero h1, body:not(#ge) .sci-hero h1, body:not(#ge) .hero h1, body:not(#ge) .v6-title .v6-main {
+  font-size: 48px !important; line-height: 56px !important; font-weight: 400 !important; letter-spacing: -1.2px !important;
+}
+/* section headings: 36 / 48, regular, -1.25 px */
+body:not(#ge) h2 { font-size: 36px !important; line-height: 48px !important; font-weight: 400 !important; letter-spacing: -1.25px !important; }
+/* card and figure headings: 26 / 32, regular, -0.75 px */
+body:not(#ge) h3 { font-size: 26px !important; line-height: 32px !important; font-weight: 400 !important; letter-spacing: -.75px !important; }
+/* small headings: 18 / 28 */
+body:not(#ge) h4, body:not(#ge) h5, body:not(#ge) h6 { font-size: 18px !important; line-height: 28px !important; font-weight: 600 !important; }
+/* heading-style titles inside tiles and cards (were serif): GE card title 26 / 32 or 18 / 28 */
+body:not(#ge) .tl3 b, body:not(#ge) .iv-why b, body:not(#ge) .gw-step b, body:not(#ge) .iv-exit b, body:not(#ge) .st-step b, body:not(#ge) .fk-c b, body:not(#ge) .bz-h b,
+body:not(#ge) .iv-ms b, body:not(#ge) .lp-steps b, body:not(#ge) .lp-stop b, body:not(#ge) .iv-more h3, body:not(#ge) .iv-ask-r h3, body:not(#ge) .iv-sub, body:not(#ge) .iv-cta h3,
+body:not(#ge) .mk-main h4, body:not(#ge) .ab-card h3, body:not(#ge) .cancer-card h3, body:not(#ge) .sci-card h3, body:not(#ge) .card h3, body:not(#ge) .qcard h3,
+body:not(#ge) .iv-plus b, body:not(#ge) .fam-big + p, body:not(#ge) .ln-end, body:not(#ge) .dd-fig-h h3 {
+  font-size: 22px !important; line-height: 30px !important; font-weight: 400 !important; letter-spacing: -.5px !important;
+}
+body:not(#ge) .mk-main h4 { font-size: 26px !important; line-height: 32px !important; }
+body:not(#ge) .mm-panel b, body:not(#ge) .mm-panel h3, body:not(#ge) .mm-panel strong { font-size: 18px !important; line-height: 28px !important; font-weight: 600 !important; }
+
+/* ---------- large numbers (GE statistics: light, tight tracking) ---------- */
+body:not(#ge) .hm-nums b, body:not(#ge) .stat-band .num, body:not(#ge) .lp-proof b, body:not(#ge) .targets b, body:not(#ge) .iv-econ b, body:not(#ge) .v6-stats b,
+body:not(#ge) .mk-val b, body:not(#ge) .iv-cr b, body:not(#ge) .ab-facts b, body:not(#ge) .jn-num, body:not(#ge) .lp-goal b {
+  font-weight: 300 !important; letter-spacing: -1.25px !important;
+}
+body:not(#ge) .hm-nums b, body:not(#ge) .stat-band .num, body:not(#ge) .lp-proof b, body:not(#ge) .targets b, body:not(#ge) .iv-econ b, body:not(#ge) .v6-stats b, body:not(#ge) .mk-val b {
+  font-size: 48px !important; line-height: 56px !important;
+}
+/* single showcase figures: 88 / 104 */
+body:not(#ge) .iv-big b, body:not(#ge) .fam-big b, body:not(#ge) .iv-n {
+  font-size: 88px !important; line-height: 104px !important; font-weight: 300 !important; letter-spacing: -1.25px !important;
+}
+body:not(#ge) .mk-val em { font-size: 18px !important; line-height: 28px !important; }
+body:not(#ge) .mk-tag b { font-size: 26px !important; line-height: 32px !important; font-weight: 600 !important; }
+
+/* ---------- home hero, in GE proportions ---------- */
+body:not(#ge) .v6-title { display: block; }
+body:not(#ge) .v6-title .v6-main { white-space: normal !important; display: block; }
+body:not(#ge) .v6-title .v6-k, body:not(#ge) .v6-title .v6-t {
+  font-size: 26px !important; line-height: 32px !important; font-weight: 400 !important; letter-spacing: -.75px !important; display: block;
+}
+body:not(#ge) .v6-title .v6-k { margin-bottom: 8px; }
+body:not(#ge) .v6-title .v6-t { margin-top: 10px; }
+
+/* ---------- mobile (GE at 390 px wide) ---------- */
+@media (max-width: 760px) {
+  body:not(#ge) h1, body:not(#ge) .page-hero h1, body:not(#ge) .sci-hero h1, body:not(#ge) .hero h1, body:not(#ge) .v6-title .v6-main {
+    font-size: 32px !important; line-height: 40px !important; letter-spacing: -.75px !important;
+  }
+  body:not(#ge) h2 { font-size: 28px !important; line-height: 36px !important; letter-spacing: -.75px !important; }
+  body:not(#ge) h3 { font-size: 22px !important; line-height: 30px !important; letter-spacing: -.5px !important; }
+  body:not(#ge) .iv-big b, body:not(#ge) .fam-big b, body:not(#ge) .iv-n { font-size: 48px !important; line-height: 56px !important; }
+  body:not(#ge) .hm-nums b, body:not(#ge) .stat-band .num, body:not(#ge) .lp-proof b, body:not(#ge) .targets b, body:not(#ge) .iv-econ b, body:not(#ge) .v6-stats b, body:not(#ge) .mk-val b {
+    font-size: 40px !important; line-height: 48px !important;
+  }
+  body:not(#ge) .v6-title .v6-k, body:not(#ge) .v6-title .v6-t { font-size: 22px !important; line-height: 30px !important; }
+}
+/* hero: tagline line sits under the title, left-aligned like GE page titles */
+html body:not(#ge) .v6-title .v6-t { text-align: left !important; margin-left: 0 !important; }
+
+/* =====================================================================
+   Larger scale (Dec 2026): everything up a step; home hero in three sizes
+   ===================================================================== */
+/* body text 18 / 28 */
+html body:not(#ge) { font-size: 18px !important; line-height: 28px !important; }
+body:not(#ge) p, body:not(#ge) li, body:not(#ge) td, body:not(#ge) th, body:not(#ge) label, body:not(#ge) input, body:not(#ge) select, body:not(#ge) textarea { font-size: 18px !important; line-height: 28px !important; }
+/* lead paragraphs 21 / 32 */
+body:not(#ge) .lede, body:not(#ge) .page-hero p, body:not(#ge) .sci-hero p, body:not(#ge) .sec-head p, body:not(#ge) .v6-sub, body:not(#ge) .hero p,
+body:not(#ge) .dd-prose p, body:not(#ge) .iv-head p, body:not(#ge) .mk-main p, body:not(#ge) .fam-big p, body:not(#ge) .iv-note, body:not(#ge) .tl-more { font-size: 21px !important; line-height: 32px !important; }
+/* small print 16 / 24 */
+body:not(#ge) small, body:not(#ge) .src, body:not(#ge) figcaption, body:not(#ge) .eng-foot, body:not(#ge) .footer-disclaimer, body:not(#ge) .footer-bottom,
+body:not(#ge) .lp-proof span, body:not(#ge) .iv-leg, body:not(#ge) .iv-leg span, body:not(#ge) .fm-card em, body:not(#ge) .form-note, body:not(#ge) .cr-meta { font-size: 16px !important; line-height: 24px !important; }
+/* labels 18, small tags 16 */
+body:not(#ge) .eyebrow, body:not(#ge) .v6-eb { font-size: 18px !important; line-height: 28px !important; }
+body:not(#ge) .dd-fig-n, body:not(#ge) .gw-k, body:not(#ge) .gw-lab, body:not(#ge) .iv-ms span, body:not(#ge) .iv-exit span, body:not(#ge) .fk-c span, body:not(#ge) .ln-h,
+body:not(#ge) .lb-ch b, body:not(#ge) .iv-cr.h span, body:not(#ge) .tag, body:not(#ge) .pbadge, body:not(#ge) .st, body:not(#ge) .mk-tag span, body:not(#ge) .iv-rp span,
+body:not(#ge) .mm-panel small, body:not(#ge) .footer-col h4, body:not(#ge) .footer-map h4, body:not(#ge) .v6-code { font-size: 16px !important; line-height: 24px !important; }
+/* menus and buttons */
+body:not(#ge) .site-header a, body:not(#ge) .site-header button, body:not(#ge) nav a, body:not(#ge) .mm > a, body:not(#ge) .mm > button { font-size: 17px !important; line-height: 26px !important; }
+body:not(#ge) .btn, body:not(#ge) a.btn, body:not(#ge) button.btn, body:not(#ge) .iv-jump span { font-size: 18px !important; line-height: 28px !important; }
+/* headings */
+body:not(#ge) h1, body:not(#ge) .page-hero h1, body:not(#ge) .sci-hero h1, body:not(#ge) .hero h1 { font-size: 60px !important; line-height: 68px !important; letter-spacing: -1.4px !important; }
+body:not(#ge) h2 { font-size: 46px !important; line-height: 56px !important; letter-spacing: -1.3px !important; }
+body:not(#ge) h3 { font-size: 30px !important; line-height: 38px !important; letter-spacing: -.8px !important; }
+body:not(#ge) h4, body:not(#ge) h5, body:not(#ge) h6 { font-size: 21px !important; line-height: 30px !important; }
+body:not(#ge) .tl3 b, body:not(#ge) .iv-why b, body:not(#ge) .gw-step b, body:not(#ge) .iv-exit b, body:not(#ge) .st-step b, body:not(#ge) .fk-c b, body:not(#ge) .bz-h b,
+body:not(#ge) .iv-ms b, body:not(#ge) .lp-steps b, body:not(#ge) .lp-stop b, body:not(#ge) .iv-more h3, body:not(#ge) .iv-ask-r h3, body:not(#ge) .iv-sub, body:not(#ge) .iv-cta h3,
+body:not(#ge) .ab-card h3, body:not(#ge) .cancer-card h3, body:not(#ge) .sci-card h3, body:not(#ge) .card h3, body:not(#ge) .qcard h3,
+body:not(#ge) .iv-plus b, body:not(#ge) .ln-end, body:not(#ge) .dd-fig-h h3 { font-size: 25px !important; line-height: 34px !important; }
+body:not(#ge) .mk-main h4 { font-size: 30px !important; line-height: 38px !important; }
+body:not(#ge) .mm-panel b, body:not(#ge) .mm-panel h3, body:not(#ge) .mm-panel strong { font-size: 20px !important; line-height: 30px !important; }
+/* numbers */
+body:not(#ge) .hm-nums b, body:not(#ge) .stat-band .num, body:not(#ge) .lp-proof b, body:not(#ge) .targets b, body:not(#ge) .iv-econ b, body:not(#ge) .mk-val b { font-size: 56px !important; line-height: 64px !important; }
+body:not(#ge) .iv-big b, body:not(#ge) .fam-big b, body:not(#ge) .iv-n { font-size: 96px !important; line-height: 108px !important; }
+body:not(#ge) .mk-val em { font-size: 20px !important; }
+body:not(#ge) .mk-tag b { font-size: 30px !important; line-height: 38px !important; }
+
+/* ---------- home hero: three lines, three sizes, bold ---------- */
+body:not(#ge) .hero .v6-title .v6-k {
+  font-size: 46px !important; line-height: 54px !important; font-weight: 600 !important; letter-spacing: -1px !important; margin-bottom: 6px;
+}
+body:not(#ge) .hero .v6-title .v6-main {
+  font-size: clamp(64px, 6.6vw, 100px) !important; line-height: 1.04 !important; font-weight: 700 !important; letter-spacing: -2px !important;
+}
+body:not(#ge) .hero .v6-title .v6-t {
+  font-size: 60px !important; line-height: 68px !important; font-weight: 600 !important; letter-spacing: -1.2px !important; margin-top: 10px;
+}
+body:not(#ge) .hero .v6-stats b { font-size: 60px !important; line-height: 64px !important; font-weight: 300 !important; }
+body:not(#ge) .hero .v6-stats span { font-size: 17px !important; line-height: 24px !important; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 760px) {
+  html body:not(#ge), body:not(#ge) p, body:not(#ge) li, body:not(#ge) td, body:not(#ge) th { font-size: 17px !important; line-height: 26px !important; }
+  body:not(#ge) .lede, body:not(#ge) .page-hero p, body:not(#ge) .sci-hero p, body:not(#ge) .sec-head p, body:not(#ge) .v6-sub, body:not(#ge) .hero p,
+  body:not(#ge) .dd-prose p, body:not(#ge) .iv-head p, body:not(#ge) .mk-main p, body:not(#ge) .fam-big p, body:not(#ge) .iv-note, body:not(#ge) .tl-more { font-size: 19px !important; line-height: 29px !important; }
+  body:not(#ge) h1, body:not(#ge) .page-hero h1, body:not(#ge) .sci-hero h1, body:not(#ge) .hero h1 { font-size: 38px !important; line-height: 46px !important; letter-spacing: -.9px !important; }
+  body:not(#ge) h2 { font-size: 32px !important; line-height: 40px !important; letter-spacing: -.8px !important; }
+  body:not(#ge) h3 { font-size: 25px !important; line-height: 32px !important; }
+  body:not(#ge) .iv-big b, body:not(#ge) .fam-big b, body:not(#ge) .iv-n { font-size: 56px !important; line-height: 64px !important; }
+  body:not(#ge) .hm-nums b, body:not(#ge) .stat-band .num, body:not(#ge) .lp-proof b, body:not(#ge) .targets b, body:not(#ge) .iv-econ b, body:not(#ge) .mk-val b { font-size: 44px !important; line-height: 52px !important; }
+  body:not(#ge) .hero .v6-title .v6-k { font-size: 28px !important; line-height: 34px !important; }
+  body:not(#ge) .hero .v6-title .v6-main { font-size: 46px !important; line-height: 50px !important; letter-spacing: -1.2px !important; }
+  body:not(#ge) .hero .v6-title .v6-t { font-size: 34px !important; line-height: 42px !important; }
+  body:not(#ge) .hero .v6-stats b { font-size: 44px !important; line-height: 50px !important; }
+}
+@media (max-width: 760px) { body:not(#ge) .targets { grid-template-columns: 1fr !important; } body:not(#ge) .targets div + div { border-left: 0 !important; border-top: 1px solid var(--line); } }
+/* hero programmes panel: readable labels */
+body:not(#ge) .v6-ph, body:not(#ge) .v6-ph *, body:not(#ge) .v6-head, body:not(#ge) .v6-head * { font-size: 16px !important; line-height: 24px !important; font-weight: 600 !important; }
+body:not(#ge) .v6-st em, body:not(#ge) .v6-st { font-size: 15px !important; line-height: 22px !important; font-weight: 600 !important; }
+body:not(#ge) .v6-nm b { font-size: 21px !important; line-height: 28px !important; font-weight: 600 !important; }
+body:not(#ge) .v6-nm small { font-size: 16px !important; line-height: 24px !important; }
+body:not(#ge) .v6-pf { font-size: 16px !important; line-height: 24px !important; }
+
+/* ===== Round 3 (Dec 2026): larger type everywhere, including tables, boxes and labels ===== */
+html body:not(#ge) { font-size: 20px !important; line-height: 31px !important; }
+html body:not(#ge) p, html body:not(#ge) li, html body:not(#ge) td, html body:not(#ge) th, html body:not(#ge) label, html body:not(#ge) input, html body:not(#ge) select, html body:not(#ge) textarea, html body:not(#ge) dd, html body:not(#ge) dt { font-size: 20px !important; line-height: 31px !important; }
+html body:not(#ge) .lede, html body:not(#ge) .page-hero p, html body:not(#ge) .sci-hero p, html body:not(#ge) .sec-head p, html body:not(#ge) .v6-sub, html body:not(#ge) .hero p, html body:not(#ge) .dd-prose p, html body:not(#ge) .iv-head p, html body:not(#ge) .mk-main p, html body:not(#ge) .fam-big p, html body:not(#ge) .iv-note, html body:not(#ge) .tl-more { font-size: 23px !important; line-height: 35px !important; }
+html body:not(#ge) small, html body:not(#ge) .src, html body:not(#ge) figcaption, html body:not(#ge) .eng-foot, html body:not(#ge) .footer-disclaimer, html body:not(#ge) .footer-bottom, html body:not(#ge) .lp-proof span, html body:not(#ge) .iv-leg, html body:not(#ge) .iv-leg span, html body:not(#ge) .fm-card em, html body:not(#ge) .form-note, html body:not(#ge) .cr-meta { font-size: 18px !important; line-height: 27px !important; }
+html body:not(#ge) .eyebrow, html body:not(#ge) .v6-eb { font-size: 19px !important; line-height: 28px !important; }
+html body:not(#ge) .dd-fig-n, html body:not(#ge) .gw-k, html body:not(#ge) .gw-lab, html body:not(#ge) .iv-ms span, html body:not(#ge) .iv-exit span, html body:not(#ge) .fk-c span, html body:not(#ge) .ln-h, html body:not(#ge) .lb-ch b, html body:not(#ge) .iv-cr.h span, html body:not(#ge) .tag, html body:not(#ge) .pbadge, html body:not(#ge) .st, html body:not(#ge) .mk-tag span, html body:not(#ge) .iv-rp span, html body:not(#ge) .mm-panel small, html body:not(#ge) .footer-col h4, html body:not(#ge) .footer-map h4, html body:not(#ge) .v6-code { font-size: 18px !important; line-height: 26px !important; }
+html body:not(#ge) .site-header a, html body:not(#ge) .site-header button, html body:not(#ge) nav a, html body:not(#ge) .mm > a, html body:not(#ge) .mm > button { font-size: 18px !important; line-height: 27px !important; }
+html body:not(#ge) .btn, html body:not(#ge) a.btn, html body:not(#ge) button.btn, html body:not(#ge) .iv-jump span { font-size: 19px !important; line-height: 28px !important; }
+html body:not(#ge) h1, html body:not(#ge) .page-hero h1, html body:not(#ge) .sci-hero h1 { font-size: 64px !important; line-height: 72px !important; }
+html body:not(#ge) h2 { font-size: 50px !important; line-height: 60px !important; }
+html body:not(#ge) h3 { font-size: 32px !important; line-height: 40px !important; }
+html body:not(#ge) h4, html body:not(#ge) h5, html body:not(#ge) h6 { font-size: 23px !important; line-height: 32px !important; }
+html body:not(#ge) .tl3 b, html body:not(#ge) .iv-why b, html body:not(#ge) .gw-step b, html body:not(#ge) .iv-exit b, html body:not(#ge) .st-step b, html body:not(#ge) .fk-c b, html body:not(#ge) .bz-h b, html body:not(#ge) .iv-ms b, html body:not(#ge) .lp-steps b, html body:not(#ge) .lp-stop b, html body:not(#ge) .iv-more h3, html body:not(#ge) .iv-ask-r h3, html body:not(#ge) .iv-sub, html body:not(#ge) .iv-cta h3, html body:not(#ge) .ab-card h3, html body:not(#ge) .cancer-card h3, html body:not(#ge) .sci-card h3, html body:not(#ge) .card h3, html body:not(#ge) .qcard h3, html body:not(#ge) .iv-plus b, html body:not(#ge) .ln-end, html body:not(#ge) .dd-fig-h h3 { font-size: 27px !important; line-height: 36px !important; }
+html body:not(#ge) .mk-main h4 { font-size: 32px !important; line-height: 40px !important; }
+html body:not(#ge) .mm-panel b, html body:not(#ge) .mm-panel h3, html body:not(#ge) .mm-panel strong { font-size: 21px !important; line-height: 31px !important; }
+html body:not(#ge) .mk-val em { font-size: 21px !important; }
+html body:not(#ge) .mk-tag b { font-size: 32px !important; line-height: 40px !important; }
+/* hero panel */
+html body:not(#ge) .v6-ph, html body:not(#ge) .v6-ph *, html body:not(#ge) .v6-head, html body:not(#ge) .v6-head * { font-size: 18px !important; line-height: 26px !important; }
+html body:not(#ge) .v6-st, html body:not(#ge) .v6-st em { font-size: 16px !important; line-height: 22px !important; }
+html body:not(#ge) .v6-nm b { font-size: 23px !important; line-height: 30px !important; }
+html body:not(#ge) .v6-nm small, html body:not(#ge) .v6-pf { font-size: 18px !important; line-height: 26px !important; }
+html body:not(#ge) .hero .v6-stats span { font-size: 19px !important; line-height: 26px !important; }
+html body:not(#ge) .bz-h i { min-width: 30px; min-height: 30px; }
+/* every remaining small label, chip, table cell and caption: lifted to 17-19 px */
+html body:not(#ge) span.mm-k,
+html body:not(#ge) time,
+html body:not(#ge) span.dd-tag.r,
+html body:not(#ge) span.dd-tag.t,
+html body:not(#ge) div.jl,
+html body:not(#ge) div.team-tags > span,
+html body:not(#ge) div.round-status > div > span,
+html body:not(#ge) span.ab-k,
+html body:not(#ge) div.ab-facts > div > span,
+html body:not(#ge) div.lp-note.t > span,
+html body:not(#ge) div.lp-note.r > span,
+html body:not(#ge) div.now > span,
+html body:not(#ge) div.lp-road > div > span,
+html body:not(#ge) span.cr-team { font-size: 17px !important; line-height: 25px !important; }
+html body:not(#ge) small,
+html body:not(#ge) div.hm-links > a,
+html body:not(#ge) span.st.r,
+html body:not(#ge) span.st.t,
+html body:not(#ge) span.st,
+html body:not(#ge) div.snap-faces > span,
+html body:not(#ge) span.dd-fig-n,
+html body:not(#ge) div.lb-ch > b,
+html body:not(#ge) b.hl,
+html body:not(#ge) figcaption,
+html body:not(#ge) i,
+html body:not(#ge) figcaption.eng-foot > span,
+html body:not(#ge) figcaption.eng-foot > b,
+html body:not(#ge) p.src.center,
+html body:not(#ge) div.prow.head > div,
+html body:not(#ge) div.phases > span,
+html body:not(#ge) span.pbadge,
+html body:not(#ge) span.pbadge.n,
+html body:not(#ge) span.pbadge.p,
+html body:not(#ge) p.src,
+html body:not(#ge) div.tag,
+html body:not(#ge) div.p,
+html body:not(#ge) div.stack-panels > div,
+html body:not(#ge) div.stack-base > div > b,
+html body:not(#ge) div.when,
+html body:not(#ge) div.role,
+html body:not(#ge) div.lp-proof > div > span,
+html body:not(#ge) div.r0 > span,
+html body:not(#ge) div.r1 > span,
+html body:not(#ge) div.mk-tag > span,
+html body:not(#ge) span.gw-lab,
+html body:not(#ge) span.gw-k,
+html body:not(#ge) div.iv-cr.h > span,
+html body:not(#ge) div.iv-cr > span,
+html body:not(#ge) div.iv-leg > span,
+html body:not(#ge) div.iv-rp > span,
+html body:not(#ge) div.iv-exit > div > span,
+html body:not(#ge) div.dd-hstats > div > span,
+html body:not(#ge) a.dd-other.back > span,
+html body:not(#ge) a.dd-other > span,
+html body:not(#ge) span.ln-h,
+html body:not(#ge) div.t > span,
+html body:not(#ge) div.r > span,
+html body:not(#ge) div.lp-proof.two > div > span,
+html body:not(#ge) div.fam-big > span,
+html body:not(#ge) span.cr-st,
+html body:not(#ge) div.footer-col > h4,
+html body:not(#ge) p.footer-addr > b,
+html body:not(#ge) div.fm-text > h4,
+html body:not(#ge) a.fm-card > span,
+html body:not(#ge) a.fm-card > em,
+html body:not(#ge) div.footer-bottom > span,
+html body:not(#ge) span > a,
+html body:not(#ge) p.footer-disclaimer { font-size: 18px !important; line-height: 26px !important; }
+html body:not(#ge) a.nav-home,
+html body:not(#ge) a.mm-top,
+html body:not(#ge) div.net-chip,
+html body:not(#ge) a.hm-more,
+html body:not(#ge) span.n,
+html body:not(#ge) div.hm-nums > div > span,
+html body:not(#ge) span.hm-more,
+html body:not(#ge) span.snap-go,
+html body:not(#ge) div.wrap > a,
+html body:not(#ge) div.lb-cr > span,
+html body:not(#ge) div.targets > div > span,
+html body:not(#ge) div.use,
+html body:not(#ge) div.pstat,
+html body:not(#ge) div.stack-base > div > span,
+html body:not(#ge) div.stack-found,
+html body:not(#ge) div.r2 > span,
+html body:not(#ge) li > span,
+html body:not(#ge) span.gw-chip,
+html body:not(#ge) span.gw-chip.more,
+html body:not(#ge) div.round-status > div > b,
+html body:not(#ge) div.top,
+html body:not(#ge) div.top > span,
+html body:not(#ge) div.iv-econ > div > span,
+html body:not(#ge) div.iv-rp > b,
+html body:not(#ge) span.tbc,
+html body:not(#ge) span.opt,
+html body:not(#ge) div.ab-facts > div > b,
+html body:not(#ge) div.fm.me > b,
+html body:not(#ge) div.fm > b,
+html body:not(#ge) div.cr-meta > span,
+html body:not(#ge) div.cr-s > b,
+html body:not(#ge) div.footer-col > a,
+html body:not(#ge) a.fm-link,
+html body:not(#ge) a.fm-card > b { font-size: 19px !important; line-height: 28px !important; }
+@media (max-width: 760px) {
+  html body:not(#ge), html body:not(#ge) p, html body:not(#ge) li, html body:not(#ge) td, html body:not(#ge) th { font-size: 18px !important; line-height: 28px !important; }
+  html body:not(#ge) .lede, html body:not(#ge) .page-hero p, html body:not(#ge) .sci-hero p, html body:not(#ge) .sec-head p, html body:not(#ge) .dd-prose p, html body:not(#ge) .iv-head p, html body:not(#ge) .mk-main p, html body:not(#ge) .fam-big p, html body:not(#ge) .iv-note, html body:not(#ge) .tl-more { font-size: 20px !important; line-height: 30px !important; }
+  html body:not(#ge) h1, html body:not(#ge) .page-hero h1, html body:not(#ge) .sci-hero h1 { font-size: 40px !important; line-height: 48px !important; }
+  html body:not(#ge) h2 { font-size: 34px !important; line-height: 42px !important; }
+  html body:not(#ge) h3 { font-size: 26px !important; line-height: 33px !important; }
+}
+html body:not(#ge) .v6-btn { font-size: 19px !important; line-height: 28px !important; }
+html body:not(#ge) .iv-rm > span, html body:not(#ge) .iv-rm b { font-size: 18px !important; line-height: 26px !important; }
+html body:not(#ge) .iv-rm span em { font-size: 16px !important; line-height: 22px !important; }
+html body:not(#ge) .stack-panels { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)) !important; }
+html body:not(#ge) .stack-panels div { padding: 14px 8px !important; }
+html body:not(#ge) .stack-base div { background: #EEF6F3 !important; color: var(--ink, #0E2233) !important; border: 1.5px solid rgba(15,118,110,.35) !important; }
+html body:not(#ge) .stack-base b { color: var(--ink, #0E2233) !important; }
+html body:not(#ge) .stack-base span { color: #4A5A68 !important; }
+html body:not(#ge) .initials { background: linear-gradient(160deg, #EEF6F3, #D5ECE7) !important; color: #0F766E !important; }
+html body:not(#ge) .hm-vis { padding: 20px !important; }
+
+/* ===== Colorectal Figure 1: patient journey, clean aligned cards (Dec 2026) ===== */
+html body:not(#ge) .lp-fig .dd-fig-b { background: transparent !important; padding: 18px 0 4px !important; border: 0 !important; box-shadow: none !important; }
+html body:not(#ge) .lp-journey { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 22px !important; padding: 0 !important; align-items: stretch !important; }
+html body:not(#ge) .lp-journey::before { display: none !important; }
+html body:not(#ge) .lp-stop { position: relative; display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important;
+  background: #fff !important; border: 1px solid #DCE4E1 !important; border-radius: 10px !important; padding: 30px 14px 24px !important; margin: 0 !important; }
+html body:not(#ge) .lp-stop:not(:last-child)::after { content: ''; position: absolute; right: -17px; top: 56px; width: 12px; height: 12px;
+  border-top: 2.5px solid #9AA7B2; border-right: 2.5px solid #9AA7B2; transform: translateY(-50%) rotate(45deg); }
+html body:not(#ge) .lp-stop .lp-ic { width: 52px !important; height: 52px !important; margin: 0 !important; border: 0 !important; box-shadow: none !important;
+  background: #F1F4F3 !important; color: #0E2233 !important; }
+html body:not(#ge) .lp-stop .lp-ic svg { width: 26px !important; height: 26px !important; }
+html body:not(#ge) .lp-stop b { display: flex !important; align-items: flex-start; justify-content: center; min-height: 64px; margin: 18px 0 0 !important;
+  font-size: 22px !important; line-height: 30px !important; font-weight: 600 !important; letter-spacing: -.2px !important; color: #0E2233 !important; }
+html body:not(#ge) .lp-stop p { margin: 4px 0 0 !important; padding: 0 !important; width: auto !important; font-family: inherit !important;
+  font-size: 18px !important; line-height: 27px !important; font-weight: 400 !important; color: #4A5A68 !important; }
+/* the two moments where our blood test is used */
+html body:not(#ge) .lp-stop.hit.t { background: #EEF6F3 !important; border: 2px solid #0F766E !important; }
+html body:not(#ge) .lp-stop.hit.r { background: #FBF0F0 !important; border: 2px solid #C2373F !important; }
+html body:not(#ge) .lp-stop.hit .lp-ic { color: #fff !important; }
+html body:not(#ge) .lp-stop.hit.t .lp-ic { background: #0F766E !important; }
+html body:not(#ge) .lp-stop.hit.r .lp-ic { background: #C2373F !important; }
+html body:not(#ge) .lp-stop.hit.t b { color: #0F766E !important; }
+html body:not(#ge) .lp-stop.hit.r b { color: #C2373F !important; }
+html body:not(#ge) .lp-stop.hit p { font-weight: 600 !important; color: #0E2233 !important; font-size: 19px !important; }
+html body:not(#ge) .lp-tag { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  font-size: 16px !important; line-height: 28px !important; font-weight: 600 !important; padding: 0 14px; border-radius: 14px; color: #fff; }
+html body:not(#ge) .lp-stop.hit.t .lp-tag { background: #0F766E; }
+html body:not(#ge) .lp-stop.hit.r .lp-tag { background: #C2373F; }
+@media (max-width: 1100px) {
+  html body:not(#ge) .lp-journey { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; row-gap: 34px !important; }
+  html body:not(#ge) .lp-stop:nth-child(3)::after { display: none; }
+  html body:not(#ge) .lp-stop b { min-height: 34px; }
+}
+@media (max-width: 640px) {
+  html body:not(#ge) .lp-journey { grid-template-columns: 1fr !important; row-gap: 26px !important; }
+  html body:not(#ge) .lp-stop { display: grid !important; grid-template-columns: 52px 1fr; column-gap: 16px; text-align: left !important; align-items: center !important; padding: 22px 18px !important; }
+  html body:not(#ge) .lp-stop .lp-ic { grid-row: span 2; align-self: start; }
+  html body:not(#ge) .lp-stop b { justify-content: flex-start; min-height: 0; margin: 0 !important; }
+  html body:not(#ge) .lp-stop p { margin: 2px 0 0 !important; }
+  html body:not(#ge) .lp-stop:not(:last-child)::after { display: block; right: auto; left: 50%; top: auto; bottom: -21px; transform: translateX(-50%) rotate(135deg); }
+  html body:not(#ge) .lp-stop:nth-child(3)::after { display: block; }
+  html body:not(#ge) .lp-tag { left: 18px; transform: none; }
+}
+
+/* ===== Colorectal Figure 3: four steps + two notes, matched to Figure 1 (Dec 2026) ===== */
+html body:not(#ge) .lp-steps { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 26px !important; }
+html body:not(#ge) .lp-steps > div { position: relative; background: #fff !important; border: 1px solid #DCE4E1 !important; border-radius: 10px !important; padding: 24px 22px 26px !important; }
+html body:not(#ge) .lp-steps > div:not(:last-child)::after { content: '' !important; position: absolute; right: -19px; top: 50px; width: 12px; height: 12px; font-size: 0 !important;
+  border-top: 2.5px solid #9AA7B2; border-right: 2.5px solid #9AA7B2; transform: translateY(-50%) rotate(45deg); }
+html body:not(#ge) .lp-sh { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+html body:not(#ge) .lp-steps .lp-ic { width: 52px !important; height: 52px !important; border-radius: 50% !important; background: #EEF6F3 !important; color: #0F766E !important; display: grid !important; place-items: center; }
+html body:not(#ge) .lp-steps .lp-ic svg { width: 26px !important; height: 26px !important; }
+html body:not(#ge) .lp-sn { font-size: 16px !important; line-height: 24px !important; font-weight: 600 !important; color: #0F766E !important; }
+html body:not(#ge) .lp-steps b { display: block !important; margin: 20px 0 0 !important; font-size: 22px !important; line-height: 30px !important; font-weight: 600 !important; letter-spacing: -.2px !important; color: #0E2233 !important; }
+html body:not(#ge) .lp-steps p { margin: 6px 0 0 !important; font-size: 18px !important; line-height: 27px !important; color: #4A5A68 !important; }
+html body:not(#ge) .lp-steps > div.lp-last { background: #EEF6F3 !important; border: 2px solid #0F766E !important; }
+html body:not(#ge) .lp-steps > div.lp-last .lp-ic { background: #0F766E !important; color: #fff !important; }
+html body:not(#ge) .lp-steps > div.lp-last b { color: #0F766E !important; }
+html body:not(#ge) .lp-steps > div.lp-last p { color: #0E2233 !important; }
+html body:not(#ge) .lp-two { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 26px !important; margin-top: 26px !important; }
+html body:not(#ge) .lp-note { border-radius: 10px !important; padding: 24px 26px !important; border: 1px solid #CFE3DD !important; border-left-width: 1px !important; background: #F4F9F7 !important; }
+html body:not(#ge) .lp-note.r { border-color: #EBCBCD !important; background: #FCF4F4 !important; }
+html body:not(#ge) .lp-nh { display: flex; align-items: center; gap: 12px; }
+html body:not(#ge) .lp-nic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #0F766E; color: #fff; flex: none; font-style: normal; }
+html body:not(#ge) .lp-note.r .lp-nic { background: #C2373F; }
+html body:not(#ge) .lp-nic svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html body:not(#ge) .lp-note .lp-nh span { font-size: 19px !important; line-height: 28px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; color: #0F766E !important; }
+html body:not(#ge) .lp-note.r .lp-nh span { color: #C2373F !important; }
+html body:not(#ge) .lp-note p { margin: 14px 0 0 !important; font-size: 19px !important; line-height: 29px !important; color: #0E2233 !important; }
+@media (max-width: 1100px) {
+  html body:not(#ge) .lp-steps { grid-template-columns: 1fr 1fr !important; }
+  html body:not(#ge) .lp-steps > div:nth-child(2)::after { display: none; }
+}
+@media (max-width: 640px) {
+  html body:not(#ge) .lp-steps { grid-template-columns: 1fr !important; gap: 26px !important; }
+  html body:not(#ge) .lp-steps > div:not(:last-child)::after, html body:not(#ge) .lp-steps > div:nth-child(2)::after { display: block; right: auto; left: 50%; top: auto; bottom: -21px; transform: translateX(-50%) rotate(135deg); }
+  html body:not(#ge) .lp-steps b { margin-top: 14px !important; }
+  html body:not(#ge) .lp-two { grid-template-columns: 1fr !important; gap: 18px !important; }
+  html body:not(#ge) .lp-note { padding: 20px !important; }
+}
